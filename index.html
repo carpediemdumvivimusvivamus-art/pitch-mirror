@@ -78,7 +78,7 @@ details.more summary{cursor:pointer;color:var(--sub);font-size:13px;margin-top:4
     <div class="row" id="entryBtns"></div>
   </details>
   <details class="more" id="feBox"><summary>フェランドを少しずつ足す（つられない練習）</summary>
-    <div class="sub">いま選んでいる曲と小節で、「はじめる」で3回続けて歌います。1回目はフェランドなし→2回目は小さく→3回目はふつう。自分の線の手本はふつうのまま鳴らします（2026-11-25: フェランドを鳴らすときは手本も同じ大きさで鳴らす）。フェランドなしで歌えた所から始めて、引っぱられたら1つ前に戻ってください（11/14: フェランドなしだと1〜8小節がほぼ楽譜どおり、ありだと平均+1.7半音高くなった）。</div>
+    <div class="sub">いま選んでいる曲と小節で、「はじめる」で4回続けて歌います。1回目はフェランドなし→2回目はごく小さく→3回目は小さく→4回目はふつう。自分の線の手本はふつうのまま鳴らします（2026-11-25: フェランドを鳴らすときは手本も同じ大きさで鳴らす）。フェランドなしで歌えた所から始めて、引っぱられたら1つ前に戻ってください（11/14: フェランドなしだと1〜8小節がほぼ楽譜どおり、ありだと平均+1.7半音高くなった）。</div>
     <div class="row"><button id="feDrill" style="font-size:13px;padding:6px 10px;margin:3px 4px 3px 0">この曲・この小節で始める</button></div>
   </details>
 </div>
@@ -94,7 +94,7 @@ details.more summary{cursor:pointer;color:var(--sub);font-size:13px;margin-top:4
         <div id="lyChips" style="max-height:230px;overflow:auto;line-height:2.5;padding:2px 0"></div>
       </details>
       <label>速さ <select id="pct"><option>60</option><option selected>70</option><option>85</option><option>100</option></select>%</label>
-      <label>フェランド <select id="feVol"><option value="1">ふつう</option><option value="0.4">小さく</option><option value="0">なし</option></select></label>
+      <label>フェランド <select id="feVol"><option value="1">ふつう</option><option value="0.4">小さく</option><option value="0.15">ごく小さく</option><option value="0">なし</option></select></label>
       <label id="daBox" style="display:none">ドン・アルフォンソ <select id="daVol"><option value="1">ふつう</option><option value="0.4" selected>小さく</option><option value="0">なし</option></select></label>
       <label id="lyBox" style="display:none">表示 <select id="lyMode"><option value="both" selected>歌詞と音名</option><option value="ly">歌詞だけ</option><option value="nm">音名だけ</option></select></label>
       <label id="woBox" style="display:none">女声2人 <select id="woVol"><option value="1">ふつう</option><option value="0.4" selected>小さく</option><option value="0">なし</option></select></label>
@@ -116,7 +116,7 @@ details.more summary{cursor:pointer;color:var(--sub);font-size:13px;margin-top:4
 <div id="dock">
   <button class="go" id="start">はじめる</button>
   <button class="go" id="tone" style="background:#888">自分の音を鳴らす</button>
-  <label id="repBox">くりかえし <select id="rep"><option value="1">1回</option><option value="3">3回</option><option value="5">5回</option><option value="0">ずっと</option></select></label>
+  <label id="repBox">くりかえし <select id="rep"><option value="1">1回</option><option value="3">3回</option><option value="4">4回</option><option value="5">5回</option><option value="0">ずっと</option></select></label>
   <span id="repLeft"></span>
 </div>
 
@@ -297,14 +297,14 @@ const FIXES = [
   // 2026-11-21 午後の記録33回: 「夢か」通し8回のうち7回で10小節が+2〜+4.5半音高い（9小節も高め）
   ["フィナーレ c「夢か」9〜10小節（高くなりやすい）", "Fin_c_", 9, 10, "10小節が毎回高めに出ています。少し低めを狙って", "0.4", undefined, "ああきみはヴィーナスだろうか"],
   // 同: No.1 全体はフェランドなしで40〜45%・ありで11〜21%。ありだと11〜15小節が+1.4〜+3.4半音高い（引っぱられ）
-  ["No.1 11〜15小節 フェランドにつられない", "No1_全体_", 11, 15, "手本はふつうのまま、フェランドを なし→小さく→ふつう と足していきます", "0", "fe", "いのーちがけだいのーちがけだひどいぶじょく"],
+  ["No.1 11〜15小節 フェランドにつられない", "No1_全体_", 11, 15, "手本はふつうのまま、フェランドを なし→ごく小さく→小さく→ふつう と足していきます", "0", "fe", "いのーちがけだいのーちがけだひどいぶじょく"],
   // 2026-12-05 録音9回（No.1 全体・100%）: 27〜28小節はフェランドの線の1オクターブ下（レ→ド→シ→ラ／レ→ミ→レ→ファ♯）を歌い、24・26小節はソ→下のドの下りが1拍遅れる。本人の違和感「後半の名誉のため」
   ["No.1「かの女らの名誉のため」23〜29小節", "No1_全体_", 23, 29, "ソから下のドへは1拍で下りて、すぐレへ上がる。27小節は シ→ド→レ と上がります（フェランドは レ→ド→シ と下がる・逆向き）。1回目のフェランドなしで上りが当たってから次へ", "0", "fe", "かの女かの女らのめいよ名誉のため名誉のため名誉のため"],
 ];
 // 3回の練習（2026-11-14）: 1回ごとに音量を変える。me＝自分の線の手本を外していく／fe＝フェランドを足していく
 const DRILLS = {
   me: { sel: "meVol", vals: ["1", "0.4", "0"], names: ["ふつう", "小さく", "なし"], word: "手本" },   // 2026-11-25 フェランドと同じ目盛りに（旧 0.8・0.35）
-  fe: { sel: "feVol", vals: ["0", "0.4", "1"], names: ["なし", "小さく", "ふつう"], word: "フェランド" },
+  fe: { sel: "feVol", vals: ["0", "0.15", "0.4", "1"], names: ["なし", "ごく小さく", "小さく", "ふつう"], word: "フェランド" },   // 2026-12-05 「ごく小さく」を足して4回に（小さく0.4を足した1回目からフェランドの線へ移ったため）
 };
 let drill = null, drillKind = "me";   // drill＝何回目か（null は練習なし）
 const DRILL_VOL = DRILLS.me.vals;
@@ -314,8 +314,8 @@ FIXES.forEach(([label, head, b0, b1, tip, fe = "1", kind = "me", ph]) => {   // 
   bt.onclick = () => {
     stop(); setMode("B"); $("song").value = i; fillAnchor(); fillEntries(); entry = null; $("bar0").value = b0; $("bar1").value = b1;
     const pr = ph ? phraseOf(SONGS[i], ph, b0) : null; if (pr) setPhr(pr.i0, pr.i1); else if (ph) console.warn("言葉の切れ目が見つからない", label, ph);
-    $("pct").value = "70"; $("rep").value = "3"; drillKind = kind; $("feVol").value = kind === "fe" ? DRILLS.fe.vals[0] : fe; $("meVol").value = DRILL_VOL[0]; drill = 0;
-    $("hint").textContent = label + "（" + (pr ? "「" + ph + "」" : b0 + "〜" + b1 + "小節") + "）: 「はじめる」で3回。" + (kind === "fe" ? "フェランド なし→小さく→ふつう" : "手本 ふつう→小さく→なし") + (tip ? "。" + tip : "");
+    $("pct").value = "70"; $("rep").value = kind === "fe" ? "4" : "3"; drillKind = kind; $("feVol").value = kind === "fe" ? DRILLS.fe.vals[0] : fe; $("meVol").value = DRILL_VOL[0]; drill = 0;
+    $("hint").textContent = label + "（" + (pr ? "「" + ph + "」" : b0 + "〜" + b1 + "小節") + "）: 「はじめる」で" + (kind === "fe" ? "4回。フェランド なし→ごく小さく→小さく→ふつう" : "3回。手本 ふつう→小さく→なし") + (tip ? "。" + tip : "");
   };
   $("fixBtns").appendChild(bt);
 });
@@ -375,8 +375,8 @@ $("lat").addEventListener("change", () => { try { localStorage.setItem("mirrorLa
 $("feDrill").onclick = () => {
   stop(); setMode("B"); entry = null;
   if (!song().fe.length) { $("hint").textContent = "この曲にはフェランドの段がありません。別の曲を選んでください"; return; }
-  $("rep").value = "3"; drillKind = "fe"; $("meVol").value = DRILLS.me.vals[0]; $("feVol").value = DRILLS.fe.vals[0]; drill = 0;
-  $("hint").textContent = song().title.replace(/_/g, " ") + "（" + $("bar0").value + "〜" + $("bar1").value + "小節）: 「はじめる」で3回。フェランド なし→小さく→ふつう";
+  $("rep").value = "4"; drillKind = "fe"; $("meVol").value = DRILLS.me.vals[0]; $("feVol").value = DRILLS.fe.vals[0]; drill = 0;
+  $("hint").textContent = song().title.replace(/_/g, " ") + "（" + $("bar0").value + "〜" + $("bar1").value + "小節）: 「はじめる」で4回。フェランド なし→ごく小さく→小さく→ふつう";
 };
 $("song").onchange = fillAnchor; fillAnchor(); fillEntries();
 ["bar0", "bar1"].forEach(id => $(id).addEventListener("change", () => { entry = null; clearPhr(); }));
