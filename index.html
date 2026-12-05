@@ -828,7 +828,7 @@ function finish() {
   const d = new Date(), z = x => String(x).padStart(2, "0");
   const take = { v: 1, id: `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`,
     date: d.toISOString(), d: d.toLocaleString("ja-JP"), song: song().title, title, bar0: +$("bar0").value, bar1: +$("bar1").value, pct: +$("pct").value,
-    feVol: vols().fv, daVol: +$("daVol").value, woVol: +$("woVol").value, lat: TEST ? 0 : +$("lat").value, meVol: vols().mv, feSolo: $("feSolo").checked,   // 2026-11-25 実際に鳴らした大きさを残す sens: +$("sens").value, test: !!TEST, ok: pct("ok"), pull: pct("pull"), notes, saved: false,
+    feVol: vols().fv, daVol: +$("daVol").value, woVol: +$("woVol").value, lat: TEST ? 0 : +$("lat").value, meVol: vols().mv, feSolo: $("feSolo").checked, sens: +$("sens").value, test: !!TEST, ok: pct("ok"), pull: pct("pull"), notes, saved: false,   // feVol・meVol は実際に鳴らした大きさ（2026-11-25）。2026-12-05: この注記が行の途中にあり、sens〜saved が記録から落ちていたのを直した
     phr: phr ? [phr.a, phr.b] : null, spb: r2(spb * 1000) / 1000, countIn, audio: null, hideMe: $("hideMe").checked, self: null };
   const takes = loadTakes(); takes.unshift(take); saveTakes(takes); showHist();
   showGuess(take, notes, title, answer);
