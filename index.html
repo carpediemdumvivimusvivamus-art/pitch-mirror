@@ -418,6 +418,7 @@ function setMode(m) {
   const c = m === "C"; $("tabC").classList.toggle("on", c); $("repCBox").style.display = c ? "" : "none"; $("senseiCard").style.display = c ? "" : "none";
   ["songCard", "liveCard", "micCard", "saveCard", "fixBox", "entryBox", "feBox"].forEach(id => { $(id).style.display = c ? "none" : ""; });
   if (c) ["result", "habit", "history"].forEach(id => { $(id).style.display = "none"; }); else if (typeof showHist === "function") showHist();
+  if (c) { resetMic(); if (ctx) ctx.suspend(); }   // マイクが開いたままだと、スマホは音を通話用の低い音質に切り替えることがある（12/23 本人「先生の声が割れてた」）。①②へ戻って始めるとまた開く
   if (window.senseiMode) window.senseiMode(c);
 }
 $("habit").after($("micCard"));   // マイクの設定は下へ（歌う画面を1画面に収めるため・2026-11-14）
@@ -469,6 +470,7 @@ async function ensureAudio() {
     const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: true };
     if ($("mic").value) audio.deviceId = { exact: $("mic").value };
     micStream = await navigator.mediaDevices.getUserMedia({ audio });
+    if (mode === "C") { resetMic(); return false; }   // 許可を待つ間に③へ移ったとき
     ctx.createMediaStreamSource(micStream).connect(analyser);
     const tr = micStream.getAudioTracks()[0];
     micMsg("使用中 — " + (tr && tr.label ? tr.label : "名前不明") + "。声を出すと緑の棒が伸びます。赤い線を越えると音を拾います。");
